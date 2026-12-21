@@ -1,0 +1,37 @@
+{
+ "schema": 2,
+ "student": "P76154642",
+ "email": "ivan125126@users.noreply.github.com",
+ "head": "ffe4baa70fd916165993a27f878973ff4ff5e97e",
+ "base": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "upstream": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "files": [
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/CPU.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/DataBus.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/Execute.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/InstructionDecode.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/InstructionFetch.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/MemoryAccess.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/WriteBack.scala"
+ ],
+ "change_sha256": "e50e1385dc383600da1b57a61989d0f77bb94703ddc14a80480aba719ab60379",
+ "questions": [
+  {
+   "file": "1-single-cycle/src/main/scala/mycpu/singlecycle/CPU.scala",
+   "line": 206,
+   "exercise": "1.10",
+   "quote": "      r.mem.bits.data  := memory.io.access_data",
+   "prompt": "Why is it written this way and not in a similar way (another operator, width, condition or order)? What would go wrong with the other one?",
+   "answer": "如果用memory.io.store_data會少了Load的時候的資訊也會少size相關的資訊，所以用之前在MemoryAccess寫好的io.access_data，直接就能取得正確的data"
+  },
+  {
+   "file": "1-single-cycle/src/main/scala/mycpu/singlecycle/Execute.scala",
+   "line": 72,
+   "exercise": "1.4",
+   "quote": "  io.redirect.bits     := target",
+   "prompt": "Why is it written this way and not in a similar way (another operator, width, condition or order)? What would go wrong with the other one?",
+   "answer": "這邊的target是前面已經計算好根據是哪種jump type得出跳躍的目標的結果，所以當然是直接使用這個target最正確了"
+  }
+ ],
+ "answered_at": "2026-12-21T17:45:38+0800"
+}
