@@ -1,0 +1,17 @@
+cd 1-single-cycle
+make verilator UART_DIVIDER=28
+make -C ../software strings CONSOLE_UART=1 BUILD=../build/uart
+make sim UART_DIVIDER=28 ELF=../build/uart/sw/mycpu/rv32i/strings.elf
+
+  PREDICT T1.Q1: notes/t1-q1.md at 6933272360, pushed
+/home/user/ca2026-mycpu/build/t1/Vsim +elf=../build/uart/sw/mycpu/rv32i/strings.elf +max-cycles=500000000 +stamp='id=P76154642 email=ivan125126@users.noreply.github.com head=6933272360e7 nonce=f471840b3aaa pred=T1.Q1@6933272360'
+strings: .rodata is loaded
+0: alpha (5 bytes)
+1: bravo (5 bytes)
+2: charlie (7 bytes)
+3: delta (5 bytes)
+4: echo (4 bytes)
+snprintf: alpha-echo
+checksum=0x8d1ff097
+   42|42   |00042|beef|BEEF|z|%|-1234567890123|18446744073709551615
+cycles=79948 instret=79948
