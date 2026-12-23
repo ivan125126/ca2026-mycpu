@@ -1,0 +1,5 @@
+  PREDICT T1.Q2: notes/t1-q2.md at 17a68f9cb6, pushed
+/home/user/ca2026-mycpu/build/t1/Vsim +elf=/home/user/ca2026-mycpu/build/q2-64k.7qoMpB/sw/mycpu/rv32i/quicksort.elf +max-cycles=500000000 +stamp='id=P76154642 email=ivan125126@users.noreply.github.com head=17a68f9cb646 nonce=e4878bf3efd2 pred=T1.Q2@17a68f9cb6' +retire-log=/home/user/ca2026-mycpu/build/q2-64k.7qoMpB/q2-fixed.log
+n=200 min=-8376441 max=8366059
+sorted=1 checksum=0xbbb77bac
+cycles=31237 instret=31237

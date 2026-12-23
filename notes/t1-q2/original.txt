@@ -1,0 +1,4 @@
+  PREDICT T1.Q2: notes/t1-q2.md at 17a68f9cb6, pushed
+/home/user/ca2026-mycpu/build/t1/Vsim +elf=../build/sw/mycpu/rv32i/quicksort.elf +max-cycles=500000000 +stamp='id=P76154642 email=ivan125126@users.noreply.github.com head=17a68f9cb646 nonce=845649d40d55 pred=T1.Q2@17a68f9cb6' +retire-log=q2.log
+sim: halted: cause=5 (bad-address) pc=0x80000194 cycles=820 instret=819
+make: *** [../sim/task.mk:184: sim] Error 69
