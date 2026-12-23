@@ -1,0 +1,23 @@
+/home/user/ca2026-mycpu/build/t1/Vsim +elf=../build/loops300/sw/mycpu/rv32i/dhrystone.elf +max-cycles=500000000 +stamp='id=P76154642 email=ivan125126@users.noreply.github.com head=01d740b4b207 nonce=3abb89ee4632' +retire-log=../build/t1-q3-retire.log
+Dhrystone(1.1-mc), 300 passes
+IntGlob                    5
+BoolGlob                   1
+Char1Glob                  65
+Char2Glob                  66
+Array1Glob[8]              7
+Array2Glob[8][7]           310
+PtrGlb->Discr              0
+PtrGlb->EnumComp           2
+PtrGlb->IntComp            17
+PtrGlb->StringComp         DHRYSTONE PROGRAM, SOME STRING
+PtrGlbNext->Discr          0
+PtrGlbNext->EnumComp       1
+PtrGlbNext->IntComp        18
+PtrGlbNext->StringComp     DHRYSTONE PROGRAM, SOME STRING
+PtrComp same in both       1
+perf: cycles 146783
+perf: instret 146782
+perf: cycles/loop 489
+perf: DMIPS/MHz*1000 1163
+check: PASS
+cycles=178715 instret=178715
