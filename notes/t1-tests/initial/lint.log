@@ -1,0 +1,4 @@
+make: Entering directory '/home/user/ca2026-mycpu/1-single-cycle'
+  LINT     /home/user/ca2026-mycpu/build/t1/gen/SimTop.sv
+  LINT     /home/user/ca2026-mycpu/build/t1/gen/SimTop.sv: no warnings
+make: Leaving directory '/home/user/ca2026-mycpu/1-single-cycle'

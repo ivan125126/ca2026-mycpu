@@ -1,0 +1,18 @@
+make: Entering directory '/home/user/ca2026-mycpu/1-single-cycle'
+[info] welcome to sbt 1.13.1 (Ubuntu Java 17.0.21.1)
+[info] loading settings for project ca2026-mycpu-build from plugins.sbt...
+[info] loading project definition from /home/user/ca2026-mycpu/project
+[info] loading settings for project root from build.sbt...
+[info] set current project to ca2026-mycpu (in build file:/home/user/ca2026-mycpu/)
+[info] CoSimSpec:
+[info] The T1 core
+[info] - should run the random programs of VER-05: 500 programs, as the golden model does
+[info]   + seeds 0 to 499
+[info] Run completed in 1 minute, 15 seconds.
+[info] Total number of tests run: 1
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 1, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] Total time: 76 s (0:01:16.0), completed Dec 21, 2026, 2:43:43 PM
+  OK      VER-05 T1: 1 test(s) of 500 random programs from seed 0
+make: Leaving directory '/home/user/ca2026-mycpu/1-single-cycle'

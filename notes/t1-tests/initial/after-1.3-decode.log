@@ -1,0 +1,19 @@
+[info] welcome to sbt 1.13.1 (Ubuntu Java 17.0.21.1)
+[info] loading settings for project ca2026-mycpu-build from plugins.sbt...
+[info] loading project definition from /home/user/ca2026-mycpu/project
+[info] loading settings for project root from build.sbt...
+[info] set current project to ca2026-mycpu (in build file:/home/user/ca2026-mycpu/)
+[info] compiling 1 Scala source to /home/user/ca2026-mycpu/1-single-cycle/target/scala-2.13/classes ...
+[info] done compiling
+[info] T1DecodeSpec:
+[info] InstructionDecode
+[info] - should give every RV32I instruction its flags, register fields and write-back source
+[info] - should pass on the immediate and the ALU controls of the bootcamp decoder
+[info] - should decode fence.i as a legal instruction that does nothing, whatever its other fields hold
+[info] - should report words that are no RV32I_Zifencei instruction as not legal, with no flag set
+[info] Run completed in 11 seconds, 771 milliseconds.
+[info] Total number of tests run: 4
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 4, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] Total time: 15 s, completed Dec 21, 2026, 2:34:30 PM

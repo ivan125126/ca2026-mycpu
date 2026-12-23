@@ -1,0 +1,63 @@
+[info] welcome to sbt 1.13.1 (Ubuntu Java 17.0.21.1)
+[info] loading settings for project ca2026-mycpu-build from plugins.sbt...
+[info] loading project definition from /home/user/ca2026-mycpu/project
+[info] loading settings for project root from build.sbt...
+[info] set current project to ca2026-mycpu (in build file:/home/user/ca2026-mycpu/)
+[info] running (fork) mycpu.singlecycle.RetireLogCheck /home/user/ca2026-mycpu/build/sw/mycpu/rv32i/fibonacci.elf /home/user/ca2026-mycpu/build/t1/cosim/fibonacci.log /home/user/ca2026-mycpu/build/sw/mycpu/rv32i/quicksort.elf /home/user/ca2026-mycpu/build/t1/cosim/quicksort.log /home/user/ca2026-mycpu/build/sw/mycpu/rv32i/sb.elf /home/user/ca2026-mycpu/build/t1/cosim/sb.log /home/user/ca2026-mycpu/build/sw/mycpu/rv32i/strings.elf /home/user/ca2026-mycpu/build/t1/cosim/strings.log /home/user/ca2026-mycpu/build/sw/mycpu/rv32i/jit.elf /home/user/ca2026-mycpu/build/t1/cosim/jit.log /home/user/ca2026-mycpu/build/sw/mycpu/rv32i/quiz-arith.elf /home/user/ca2026-mycpu/build/t1/cosim/quiz-arith.log /home/user/ca2026-mycpu/build/sw/mycpu/rv32i/quiz-sine.elf /home/user/ca2026-mycpu/build/t1/cosim/quiz-sine.log /home/user/ca2026-mycpu/build/sw/mycpu/rv32i/quiz-nn.elf /home/user/ca2026-mycpu/build/t1/cosim/quiz-nn.log /home/user/ca2026-mycpu/build/sw/mycpu/rv32i/quiz-enc.elf /home/user/ca2026-mycpu/build/t1/cosim/quiz-enc.log
+[info] PASS fibonacci: 2554443 records in 2554443 cycles (0 without a record) agree with the golden model, exit 0
+[info] PASS quicksort: 31237 records in 31237 cycles (0 without a record) agree with the golden model, exit 0
+[info] PASS sb: 22097 records in 22097 cycles (0 without a record) agree with the golden model, exit 0
+[info] PASS strings: 33624 records in 33624 cycles (0 without a record) agree with the golden model, exit 0
+[info] FAIL jit: instruction 46 (cycle 47):
+[info]   core:  80000078  000780e7  jalr ra, 0(a5)           ra <- 0x8000204c, pc <- 0x8000204c
+[info]   model: 80000078  000780e7  jalr ra, 0(a5)           ra <- 0x8000007c, pc <- 0x8000204c
+[info]   fields that differ:
+[info]     rdValue: core 0x8000204c, model 0x8000007c
+[info]   before it:
+[info]     80000068  00c7a023  sw a2, 0(a5)             mem[0x8000204c] <- 0x2800513 (4 bytes)
+[info]     8000006c  00d7a223  sw a3, 4(a5)             mem[0x80002050] <- 0x250513 (4 bytes)
+[info]     80000070  00e7a423  sw a4, 8(a5)             mem[0x80002054] <- 0x8067 (4 bytes)
+[info]     80000074  0000100f  fence.i
+[info] FAIL quiz-arith: instruction 1656 (cycle 1657):
+[info]   core:  80003728  000280e7  jalr ra, 0(t0)           ra <- 0x8000366c, pc <- 0x8000366c
+[info]   model: 80003728  000280e7  jalr ra, 0(t0)           ra <- 0x8000372c, pc <- 0x8000366c
+[info]   fields that differ:
+[info]     rdValue: core 0x8000366c, model 0x8000372c
+[info]   before it:
+[info]     80003718  00030c13  addi s8, t1, 0           s8 <- 0xc0de1000
+[info]     8000371c  10130c93  addi s9, t1, 257         s9 <- 0xc0de1101
+[info]     80003720  20230d13  addi s10, t1, 514        s10 <- 0xc0de1202
+[info]     80003724  30330d93  addi s11, t1, 771        s11 <- 0xc0de1303
+[info] FAIL quiz-sine: instruction 1656 (cycle 1657):
+[info]   core:  80004b90  000280e7  jalr ra, 0(t0)           ra <- 0x80004ae8, pc <- 0x80004ae8
+[info]   model: 80004b90  000280e7  jalr ra, 0(t0)           ra <- 0x80004b94, pc <- 0x80004ae8
+[info]   fields that differ:
+[info]     rdValue: core 0x80004ae8, model 0x80004b94
+[info]   before it:
+[info]     80004b80  00030c13  addi s8, t1, 0           s8 <- 0xc0de1000
+[info]     80004b84  10130c93  addi s9, t1, 257         s9 <- 0xc0de1101
+[info]     80004b88  20230d13  addi s10, t1, 514        s10 <- 0xc0de1202
+[info]     80004b8c  30330d93  addi s11, t1, 771        s11 <- 0xc0de1303
+[info] FAIL quiz-nn: instruction 5914 (cycle 5915):
+[info]   core:  80003e0c  000280e7  jalr ra, 0(t0)           ra <- 0x80003d5c, pc <- 0x80003d5c
+[info]   model: 80003e0c  000280e7  jalr ra, 0(t0)           ra <- 0x80003e10, pc <- 0x80003d5c
+[info]   fields that differ:
+[info]     rdValue: core 0x80003d5c, model 0x80003e10
+[info]   before it:
+[info]     80003dfc  00030c13  addi s8, t1, 0           s8 <- 0xc0de1000
+[info]     80003e00  10130c93  addi s9, t1, 257         s9 <- 0xc0de1101
+[info]     80003e04  20230d13  addi s10, t1, 514        s10 <- 0xc0de1202
+[info]     80003e08  30330d93  addi s11, t1, 771        s11 <- 0xc0de1303
+[info] FAIL quiz-enc: instruction 12728 (cycle 12729):
+[info]   core:  80003d48  000280e7  jalr ra, 0(t0)           ra <- 0x80000048, pc <- 0x80000048
+[info]   model: 80003d48  000280e7  jalr ra, 0(t0)           ra <- 0x80003d4c, pc <- 0x80000048
+[info]   fields that differ:
+[info]     rdValue: core 0x80000048, model 0x80003d4c
+[info]   before it:
+[info]     80003d38  00030c13  addi s8, t1, 0           s8 <- 0xc0de1000
+[info]     80003d3c  10130c93  addi s9, t1, 257         s9 <- 0xc0de1101
+[info]     80003d40  20230d13  addi s10, t1, 514        s10 <- 0xc0de1202
+[info]     80003d44  30330d93  addi s11, t1, 771        s11 <- 0xc0de1303
+[error] nonzero exit code returned from runner: 1
+[error] (singleCycle / Test / runMain) nonzero exit code returned from runner: 1
+[error] Total time: 4 s, completed Dec 21, 2026, 11:58:11 AM

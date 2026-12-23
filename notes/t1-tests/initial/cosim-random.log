@@ -1,0 +1,30 @@
+make: Entering directory '/home/user/ca2026-mycpu/1-single-cycle'
+[info] welcome to sbt 1.13.1 (Ubuntu Java 17.0.21.1)
+[info] loading settings for project ca2026-mycpu-build from plugins.sbt...
+[info] loading project definition from /home/user/ca2026-mycpu/project
+[info] loading settings for project root from build.sbt...
+[info] set current project to ca2026-mycpu (in build file:/home/user/ca2026-mycpu/)
+[info] CoSimSpec:
+[info] The T1 core
+[info] - should run the random programs of VER-05: 500 programs, as the golden model does *** FAILED ***
+[info]   seed 0: instruction 106 (cycle 107):
+[info]     core:  800001e4  011d0767  jalr a4, 17(s10)         a4 <- 0x800001f1, pc <- 0x800001f0
+[info]     model: 800001e4  011d0767  jalr a4, 17(s10)         a4 <- 0x800001e8, pc <- 0x800001f0
+[info]     fields that differ:
+[info]       rdValue: core 0x800001f1, model 0x800001e8
+[info]     before it:
+[info]       800001d0  16dd9e23  sh a3, 380(s11)          mem[0x800005d8] <- 0x188 (2 bytes)
+[info]       800001d4  0156f463  bgeu a3, s5, 0x800001dc  pc <- 0x800001dc
+[info]       800001dc  02c04b13  xori s6, zero, 44        s6 <- 0x0000002c
+[info]       800001e0  00000d17  auipc s10, 0x0           s10 <- 0x800001e0 (CoSimSpec.scala:174)
+[info] Run completed in 3 seconds, 461 milliseconds.
+[info] Total number of tests run: 1
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 0, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	mycpu.singlecycle.CoSimSpec
+[error] (singleCycle / Test / testOnly) sbt.TestsFailedException: Tests unsuccessful
+[error] Total time: 4 s, completed Dec 21, 2026, 11:43:23 AM
+make: *** [/home/user/ca2026-mycpu/sim/cosim-random.mk:56: cosim-random] Error 1
+make: Leaving directory '/home/user/ca2026-mycpu/1-single-cycle'

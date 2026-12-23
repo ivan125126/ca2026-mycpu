@@ -1,0 +1,21 @@
+make: Entering directory '/home/user/ca2026-mycpu/1-single-cycle'
+  RUN      fibonacci (+retire-log)
+  RUN      quicksort (+retire-log)
+  RUN      sb (+retire-log)
+  RUN      strings (+retire-log)
+  RUN      jit (+retire-log)
+  RUN      quiz-arith (+retire-log)
+  RUN      quiz-sine (+retire-log)
+  RUN      quiz-nn (+retire-log)
+  RUN      quiz-enc (+retire-log)
+[info] PASS fibonacci: 2554443 records in 2554443 cycles (0 without a record) agree with the golden model, exit 0
+[info] PASS quicksort: 31237 records in 31237 cycles (0 without a record) agree with the golden model, exit 0
+[info] PASS sb: 22097 records in 22097 cycles (0 without a record) agree with the golden model, exit 0
+[info] PASS strings: 33624 records in 33624 cycles (0 without a record) agree with the golden model, exit 0
+[info] FAIL jit: instruction 46 (cycle 47):
+[info] FAIL quiz-arith: instruction 1656 (cycle 1657):
+[info] FAIL quiz-sine: instruction 1656 (cycle 1657):
+[info] FAIL quiz-nn: instruction 5914 (cycle 5915):
+[info] FAIL quiz-enc: instruction 12728 (cycle 12729):
+make: *** [../sim/task.mk:314: cosim-programs] Error 1
+make: Leaving directory '/home/user/ca2026-mycpu/1-single-cycle'

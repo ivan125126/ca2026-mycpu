@@ -1,0 +1,46 @@
+make: Entering directory '/home/user/ca2026-mycpu/1-single-cycle'
+quiz on task 1 (model t1)
+
+quiz-arith: quiz-check: quiz-arith: RV32I only, 6 routines defined
+  the program exited with 6
+  routine        result        insn    cycles    CPI  target (base/best/compiled)  points
+  mulu           FAILED         380       380   1.00  17497/12649/34119 cycles       0.0
+  qmul15         FAILED         382       382   1.00  19045/12946/98786 cycles       0.0
+  udivmod        FAILED        1150      1150   1.00  32964/18993/51132 cycles       0.0
+  isqrt          FAILED        1150      1150   1.00  17446/12040/28798 cycles       0.0
+  smin           FAILED         382       382   1.00  1150/474/474 cycles            0.0 *
+  clz5           FAILED         382       382   1.00  3395/2295/32254 cycles         0.0
+  * the compiled C already reaches the reference here: correctness alone, half a share
+
+quiz-enc: quiz-check: quiz-enc: RV32I only, 5 routines defined
+  the program exited with 10
+  routine        result        insn    cycles    CPI  target (base/best/compiled)  points
+  mk_i           FAILED           0         0      -  2109/1917/1917 cycles          0.0 *
+  mk_s           FAILED           0         0      -  3069/2493/2493 cycles          0.0 *
+  mk_b           FAILED           0         0      -  4413/3645/3837 cycles          0.0
+  mk_j           FAILED           0         0      -  3837/2685/3261 cycles          0.0
+  mk_u           FAILED           0         0      -  1341/1149/1149 cycles          0.0 *
+  * the compiled C already reaches the reference here: correctness alone, half a share
+
+quiz-nn: quiz-check: quiz-nn: RV32I only, 6 routines defined
+  the program exited with 6
+  routine        result        insn    cycles    CPI  target (base/best/compiled)  points
+  rank           FAILED         382       382   1.00  3262/1534/14398 cycles         0.0
+  slot           FAILED         382       382   1.00  1726/1342/10558 cycles         0.0
+  state_copy     FAILED         766       766   1.00  38398/15358/53566 cycles       0.0
+  mul16          FAILED         382       382   1.00  21694/6521/34134 cycles        0.0
+  net            FAILED         576       576   1.00  572352/253997/450075 cycles    0.0
+  dfs            FAILED         382       382   1.00  80776/52762/57111 cycles       0.0
+
+quiz-sine: quiz-check: quiz-sine: RV32I only, 4 routines defined
+  the program exited with 4
+  routine        result        insn    cycles    CPI  target (base/best/compiled)  points
+  f32_to_bf16    FAILED         380       380   1.00  1532/1532/2888 cycles          0.0
+  fold           FAILED        1151      1151   1.00  2301/2111/2204 cycles          0.0 *
+  mulq15         FAILED         383       383   1.00  12788/6391/23458 cycles        0.0
+  sinq           FAILED         383       383   1.00  79538/28492/147543 cycles      0.0
+  * the compiled C already reaches the reference here: correctness alone, half a share
+
+quiz score on task 1: 0.0 / 100
+make: *** [../sim/task.mk:275: quiz] Error 1
+make: Leaving directory '/home/user/ca2026-mycpu/1-single-cycle'

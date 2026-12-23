@@ -1,0 +1,202 @@
+make: Entering directory '/home/user/ca2026-mycpu/1-single-cycle'
+cd /home/user/ca2026-mycpu && sbt -batch -Dmycpu.build=/home/user/ca2026-mycpu/build   \
+    singleCycle/test
+[info] welcome to sbt 1.13.1 (Ubuntu Java 17.0.21.1)
+[info] loading settings for project ca2026-mycpu-build from plugins.sbt...
+[info] loading project definition from /home/user/ca2026-mycpu/project
+[info] loading settings for project root from build.sbt...
+[info] set current project to ca2026-mycpu (in build file:/home/user/ca2026-mycpu/)
+[info] compiling 9 Scala sources to /home/user/ca2026-mycpu/1-single-cycle/target/scala-2.13/classes ...
+[info] done compiling
+[info] compiling 16 Scala sources to /home/user/ca2026-mycpu/1-single-cycle/target/scala-2.13/test-classes ...
+[info] done compiling
+[info] FenceISpec:
+[info] T1DecodeSpec:
+[info] The T1 core
+[info] HaltSpec:
+[info] InstructionDecode
+[info] The T1 core
+[info] - should give every RV32I instruction its flags, register fields and write-back source *** FAILED ***
+[info]   chisel3.simulator.FailedExpectationException: Failed Expectation
+[info] ------------------------------------------------------------------------------
+[info] Observed value: 'RdSource(0=Alu)'
+[info] Expected value: 'RdSource(2=Link)'
+[info] JALR (0x23070267): rd_source @[1-single-cycle/src/test/scala/mycpu/singlecycle/T1DecodeSpec.scala:59:45]
+[info] ------------------------------------------------------------------------------
+[info]   ...
+[info] - should halt on ecall with cause Ecall
+[info] - should run an instruction it stored, after fence.i
+[info] - should pass on the immediate and the ALU controls of the bootcamp decoder
+[info] - should halt on ebreak with cause Ebreak
+[info] - should accept fence.i with any value in its unused fields
+[info] - should decode fence.i as a legal instruction that does nothing, whatever its other fields hold
+[info] - should halt on a word that is no instruction with cause Illegal
+[info] - should run code that rewrites itself in a loop
+[info] T1FetchSpec:
+[info] InstructionFetch
+[info] - should report words that are no RV32I_Zifencei instruction as not legal, with no flag set
+[info] DecodeMapSpec:
+[info] DataBus
+[info] - should halt on a misaligned load or store with cause Misaligned, before it touches memory
+[info] - should start at the reset PC and request the word there as a read
+[info] - should halt on a jump or taken branch to a misaligned target with cause Misaligned, without linking *** FAILED ***
+[info]   not taken: instruction 5 (cycle 6):
+[info]     core:  80000014  001280e7  jalr ra, 1(t0)           ra <- 0x8000001d, pc <- 0x8000001c
+[info]     model: 80000014  001280e7  jalr ra, 1(t0)           ra <- 0x80000018, pc <- 0x8000001c
+[info]     fields that differ:
+[info]       rdValue: core 0x8000001d, model 0x80000018
+[info]     before it:
+[info]       80000004  00200613  addi a2, zero, 2         a2 <- 0x00000002
+[info]       80000008  00c58163  beq a1, a2, 0x8000000a
+[info]       8000000c  00000297  auipc t0, 0x0            t0 <- 0x8000000c
+[info]       80000010  01028293  addi t0, t0, 16          t0 <- 0x8000001c (HaltSpec.scala:27)
+[info] - should route a request to the one device whose window holds the address
+[info] - should move to pc + 4 on a commit, and stay where it is without one
+[info] - should answer an unmapped address at once with an error, and show the request to no device
+[info] - should halt with cause BadAddress on a fetch, load or store that no memory or device answers
+[info] - should follow a redirect only when the instruction commits
+[info] - should pass on a device that makes the core wait, and a device's own error *** FAILED ***
+[info]   chisel3.simulator.FailedExpectationException: Failed Expectation
+[info] ------------------------------------------------------------------------------
+[info] Observed value: 'Bool(true)'
+[info] Expected value: 'Bool(false)'
+[info] the other devices' answers do not count @[1-single-cycle/src/test/scala/mycpu/singlecycle/DecodeMapSpec.scala:109:34]
+[info] ------------------------------------------------------------------------------
+[info]   ...
+[info] The T1 system
+[info] - should do nothing while reset is held, whatever the memory holds at the reset vector
+[info] - should report a fetch fault with the word 0, and pass on whether the memory answered
+[info] T1CpuSpec:
+[info] The T1 core
+[info] - should start from another reset PC when given one
+[info] - should refuse a reset PC that is not the address of an instruction
+[info] - should reach the RAM, the UART and SimCtrl by address, as the golden model does
+[info] RiscvTestsSpec:
+[info] The T1 core
+[info] - should request an aligned load or store on the data port, in the cycle it retires
+[info] - should halt with BadAddress on a load or store between the regions, changing nothing
+[info] ObsSpec:
+[info] The probes of T1
+[info] - should put no request on the data port for an instruction that halts before its access
+[info] - should request nothing and retire nothing while reset is held, with a store at the reset vector
+[info] - should show add, lw and beq as the datapath has them
+[info] - should hold a request that is not answered, with the PC, and retire it once
+[info] T1ExecuteSpec:
+[info] Execute
+[info] - should show stores of every size
+[info] - should compute every register-register and register-immediate result as the ISA model does
+[info] - should show a UART write, from the store to the line
+[info] A T1 top without probes
+[info] - should pass every rv32ui test of the bootcamp *** FAILED ***
+[info]   List("jalr: instruction 4 (cycle 5):
+[info]     core:  80000010  000302e7  jalr t0, 0(t1)           t0 <- 0x80000018, pc <- 0x80000018
+[info]     model: 80000010  000302e7  jalr t0, 0(t1)           t0 <- 0x80000014, pc <- 0x80000018
+[info]     fields that differ:
+[info]       rdValue: core 0x80000018, model 0x80000014
+[info]     before it:
+[info]       80000000  00200193  addi gp, zero, 2         gp <- 0x00000002
+[info]       80000004  00000293  addi t0, zero, 0         t0 <- 0x00000000
+[info]       80000008  00000317  auipc t1, 0x0            t1 <- 0x80000008
+[info]       8000000c  01030313  addi t1, t1, 16          t1 <- 0x80000018") was not empty
+[info]   jalr: instruction 4 (cycle 5):
+[info]     core:  80000010  000302e7  jalr t0, 0(t1)           t0 <- 0x80000018, pc <- 0x80000018
+[info]     model: 80000010  000302e7  jalr t0, 0(t1)           t0 <- 0x80000014, pc <- 0x80000018
+[info]     fields that differ:
+[info]       rdValue: core 0x80000018, model 0x80000014
+[info]     before it:
+[info]       80000000  00200193  addi gp, zero, 2         gp <- 0x00000002
+[info]       80000004  00000293  addi t0, zero, 0         t0 <- 0x00000000
+[info]       80000008  00000317  auipc t1, 0x0            t1 <- 0x80000008
+[info]       8000000c  01030313  addi t1, t1, 16          t1 <- 0x80000018 (RiscvTestsSpec.scala:29)
+[info]   + rv32ui: 39 of 40 passed
+[info] T1MemoryAccessSpec:
+[info] MemoryAccess
+[info] - should compute lui, auipc and the address of loads and stores
+[info] - should have no probe port
+[info] T1RamSpec:
+[info] The 4 MiB RAM
+[info] - should send a store with the strobes and data lanes of its size and offset
+[info] - should take each branch exactly when its condition holds, to pc + offset
+[info] - should write exactly the strobed bytes, for all 16 strobe patterns, across the memory
+[info] - should send a load as a read, and extend the bytes it reads
+[info] - should always take jal and jalr, and clear bit 0 of a jalr target
+[info] - should keep every other word when one is written (no aliasing at 4 MiB)
+[info] - should refuse a misaligned access without sending a request
+[info] - should report a misaligned target only for a transfer that happens, and then not redirect
+[info] The sra mutant
+[info] - should answer an address outside its 4 MiB with an error and write nothing
+[info] MutantSpec:
+[info] The sra mutant
+[info] - should send nothing while disabled, wait for the answer, and report an error as a fault
+[info] WriteBack
+[info] - should shift in zeros where sra shifts in the sign, and change nothing else
+[info] T1UartSpec:
+[info] The T1 system
+[info] - should select the value by source and write only when a register changes
+[info] CoSimSpec:
+[info] The T1 core
+[info] - should hold a store to TXDATA while the FIFO is full, and send every byte once *** FAILED ***
+[info]   0 was not greater than 245 only 0 cycles without a record (T1UartSpec.scala:56)
+[info] - should run fibonacci and quicksort in assembly as the golden model does, at one cycle each *** FAILED ***
+[info]   instruction 5 (cycle 6):
+[info]     core:  80000014  00c080e7  jalr ra, 12(ra)          ra <- 0x8000001c, pc <- 0x8000001c
+[info]     model: 80000014  00c080e7  jalr ra, 12(ra)          ra <- 0x80000018, pc <- 0x8000001c
+[info]     fields that differ:
+[info]       rdValue: core 0x8000001c, model 0x80000018
+[info]     before it:
+[info]       80000004  00000413  addi s0, zero, 0         s0 <- 0x00000000
+[info]       80000008  00000493  addi s1, zero, 0         s1 <- 0x00000000
+[info]       8000000c  00c00513  addi a0, zero, 12        a0 <- 0x0000000c
+[info]       80000010  00000097  auipc ra, 0x0            ra <- 0x80000010 (CoSimSpec.scala:137)
+[info] - should fail the rv32ui tests of sra and srai, and no test without an arithmetic shift *** FAILED ***
+[info]   Set("jalr", "lui", "sra", "srai") did not equal Set("sra", "srai", "lui") List((jalr,a0 = 5: case 2 failed), (lui,a0 = 7: case 3 failed), (sra,a0 = 7: case 3 failed), (srai,a0 = 7: case 3 failed)) (MutantSpec.scala:45)
+[info] The mutants with a test
+[info] - should be all of CPU.mutants
+[info] - should be the bugs that `make MUTANT=<name>` can inject
+[info] The unsigned-cmp mutant
+[info] - should fail bge, blt, slt, slti, by the verdict and by co-simulation
+[info]   + the mutant fails bge, blt, jalr, slt, slti
+[info] The lui-bit31 mutant
+[info] - should fail lui, by the verdict and by co-simulation
+[info]   + the mutant fails add, addi, and, andi, auipc, bgeu, bltu, jalr, ld_st, lh, lui, lw, or, ori, sb, sh, sll, slli, slt, slti, sltiu, sltu, sra, srai, srl, srli, st_ld, sub, sw, xor, xori
+[info] The load-unsigned mutant
+[info] - should fail lb, lh, by the verdict and by co-simulation
+[info]   + the mutant fails jalr, lb, ld_st, lh, sb, sh, st_ld
+[info] The store-word mutant
+[info] - should fail sb, sh, by the verdict and by co-simulation
+[info]   + the mutant fails jalr, ld_st, sb, sh, st_ld
+[info] The reference core
+[info] - should pass the tests that execute an arithmetic right shift
+[info] - should run the C programs quicksort, sb and strings as the golden model does, and fibonacci's first part
+[info]   + quicksort: 31237 instructions
+[info]   + sb: 22097 instructions
+[info]   + strings: 33624 instructions
+[info]   + fibonacci: the first 50000 instructions
+[info] - should run the random programs of VER-05: 500 programs, as the golden model does *** FAILED ***
+[info]   seed 0: instruction 106 (cycle 107):
+[info]     core:  800001e4  011d0767  jalr a4, 17(s10)         a4 <- 0x800001f1, pc <- 0x800001f0
+[info]     model: 800001e4  011d0767  jalr a4, 17(s10)         a4 <- 0x800001e8, pc <- 0x800001f0
+[info]     fields that differ:
+[info]       rdValue: core 0x800001f1, model 0x800001e8
+[info]     before it:
+[info]       800001d0  16dd9e23  sh a3, 380(s11)          mem[0x800005d8] <- 0x188 (2 bytes)
+[info]       800001d4  0156f463  bgeu a3, s5, 0x800001dc  pc <- 0x800001dc
+[info]       800001dc  02c04b13  xori s6, zero, 44        s6 <- 0x0000002c
+[info]       800001e0  00000d17  auipc s10, 0x0           s10 <- 0x800001e0 (CoSimSpec.scala:174)
+[info] Run completed in 2 minutes, 53 seconds.
+[info] Total number of tests run: 60
+[info] Suites: completed 14, aborted 0
+[info] Tests: succeeded 52, failed 8, canceled 0, ignored 0, pending 0
+[info] *** 8 TESTS FAILED ***
+[error] Failed tests:
+[error] 	mycpu.singlecycle.CoSimSpec
+[error] 	mycpu.singlecycle.T1UartSpec
+[error] 	mycpu.singlecycle.MutantSpec
+[error] 	mycpu.singlecycle.DecodeMapSpec
+[error] 	mycpu.singlecycle.RiscvTestsSpec
+[error] 	mycpu.singlecycle.HaltSpec
+[error] 	mycpu.singlecycle.T1DecodeSpec
+[error] (singleCycle / Test / test) sbt.TestsFailedException: Tests unsuccessful
+[error] Total time: 182 s (0:03:02.0), completed Dec 21, 2026, 11:41:58 AM
+make: *** [../sim/task.mk:244: test] Error 1
+make: Leaving directory '/home/user/ca2026-mycpu/1-single-cycle'

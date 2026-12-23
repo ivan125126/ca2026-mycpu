@@ -1,0 +1,67 @@
+make: Entering directory '/home/user/ca2026-mycpu/1-single-cycle'
+  VERILATE /home/user/ca2026-mycpu/build/t1/Vsim
+  CXXWARN  main.cpp elf.cpp obs.cpp uart.cpp vga.cpp phone.cpp
+PASS add (exit 0, 1 lines, cycles=570 instret=570)
+PASS lw (exit 0, 1 lines, cycles=355 instret=355)
+PASS beq (exit 0, 1 lines, cycles=211 instret=211)
+PASS fibonacci (exit 0, 6 lines, cycles=2554443 instret=2554443)
+PASS quicksort (exit 0, 2 lines, cycles=31237 instret=31237)
+PASS sb (exit 0, 11 lines, cycles=22097 instret=22097)
+PASS strings (exit 0, 9 lines, cycles=33624 instret=33624)
+PASS muldiv (exit 0, 31 lines, cycles=578296 instret=578296)
+FAIL jit: console output differs from programs/jit/expected.txt
+--- /tmp/tmp.fHvS4VvkiC/want	2026-12-21 11:42:17.401728721 +0800
++++ /tmp/tmp.fHvS4VvkiC/got	2026-12-21 11:42:17.395245067 +0800
+@@ -1 +0,0 @@
+-jit: generated code returned 42
+PASS qrcode (exit 0, 132 lines, cycles=5569372 instret=5569372)
+PASS dhrystone (exit 0, 17 lines, cycles=276699 instret=276699)
+PASS duremark (exit 0, 7 lines, cycles=1940413 instret=1940413)
+FAIL quiz-arith: console output differs from programs/quiz-arith/expected.txt
+--- /tmp/tmp.fHvS4VvkiC/want	2026-12-21 11:43:33.744048035 +0800
++++ /tmp/tmp.fHvS4VvkiC/got	2026-12-21 11:43:33.737676178 +0800
+@@ -1,7 +0,0 @@
+-quiz: mulu ok
+-quiz: qmul15 ok
+-quiz: udivmod ok
+-quiz: isqrt ok
+-quiz: smin ok
+-quiz: clz5 ok
+-quiz: quiz-arith complete
+FAIL quiz-sine: console output differs from programs/quiz-sine/expected.txt
+--- /tmp/tmp.fHvS4VvkiC/want	2026-12-21 11:44:49.301062780 +0800
++++ /tmp/tmp.fHvS4VvkiC/got	2026-12-21 11:44:49.294840501 +0800
+@@ -1,5 +0,0 @@
+-quiz: f32_to_bf16 ok
+-quiz: fold ok
+-quiz: mulq15 ok
+-quiz: sinq ok
+-quiz: quiz-sine complete
+FAIL quiz-nn: console output differs from programs/quiz-nn/expected.txt
+--- /tmp/tmp.fHvS4VvkiC/want	2026-12-21 11:46:03.850299910 +0800
++++ /tmp/tmp.fHvS4VvkiC/got	2026-12-21 11:46:03.844265937 +0800
+@@ -1,7 +0,0 @@
+-quiz: rank ok
+-quiz: slot ok
+-quiz: state_copy ok
+-quiz: mul16 ok
+-quiz: net ok
+-quiz: dfs ok
+-quiz: quiz-nn complete
+FAIL quiz-enc: console output differs from programs/quiz-enc/expected.txt
+--- /tmp/tmp.fHvS4VvkiC/want	2026-12-21 11:47:19.349460723 +0800
++++ /tmp/tmp.fHvS4VvkiC/got	2026-12-21 11:47:19.345364229 +0800
+@@ -1,11 +0,0 @@
+-quiz: mk_i ok
+-quiz: mk_s ok
+-quiz: mk_b ok
+-quiz: mk_j ok
+-quiz: mk_u ok
+-quiz: run_i ok
+-quiz: run_s ok
+-quiz: run_b ok
+-quiz: run_j ok
+-quiz: run_u ok
+-quiz: quiz-enc complete
+make: *** [../sim/task.mk:261: test-programs] Error 1
+make: Leaving directory '/home/user/ca2026-mycpu/1-single-cycle'

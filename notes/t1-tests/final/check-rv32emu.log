@@ -1,0 +1,28 @@
+make: Entering directory '/home/user/ca2026-mycpu/1-single-cycle'
+PASS add (exit 0, a0 0, 1 lines, cycles=570 instret=570)
+PASS lw (exit 0, a0 0, 1 lines, cycles=355 instret=355)
+PASS beq (exit 0, a0 0, 1 lines, cycles=211 instret=211)
+PASS fibonacci (exit 0, a0 0, 6 lines, cycles=2554443 instret=2554443)
+PASS quicksort (exit 0, a0 0, 2 lines, cycles=31237 instret=31237)
+PASS sb (exit 0, a0 0, 11 lines, cycles=22097 instret=22097)
+PASS strings (exit 0, a0 0, 9 lines, cycles=33624 instret=33624)
+PASS muldiv (exit 0, a0 0, 31 lines, cycles=578296 instret=578296)
+PASS jit (exit 42, a0 42, 1 lines, cycles=932 instret=932)
+PASS qrcode (exit 0, a0 0, 132 lines, cycles=5569372 instret=5569372)
+PASS dhrystone (exit 0, a0 0, 17 lines, cycles=276699 instret=276699)
+PASS duremark (exit 0, a0 0, 7 lines, cycles=1940413 instret=1940413)
+PASS quiz-arith (exit 6, a0 6, 7 lines, cycles=4571267 instret=4571267)
+PASS quiz-sine (exit 4, a0 4, 5 lines, cycles=5889583 instret=5889583)
+FAIL quiz-nn: console output differs from rv32emu
+--- /tmp/tmp.CK1sRJpAAL/want	2026-12-21 14:40:33.985528680 +0800
++++ /tmp/tmp.CK1sRJpAAL/got	2026-12-21 14:40:33.976478501 +0800
+@@ -1,5 +1,5 @@
+ quiz: rank FAILED 6724 of 13456 checks, first: rank(1234, 417) = 0, not 1477515
+-quiz: slot FAILED 2111 of 4222 checks, first: slot(0) = 0x0, not 0x80006f10
++quiz: slot FAILED 2111 of 4222 checks, first: slot(0) = 0x0, not 0x80007260
+ quiz: state_copy FAILED 112 of 256 checks, first: state_copy(0, 2): byte 0 of the array is 0xc01f3ab0, not 0x8632a542
+ quiz: mul16 FAILED 5182 of 10598 checks, first: mul16(1, 1) = 0, not 1
+ quiz: net FAILED 373 of 749 checks, first: net(0) = 0, not 15
+PASS quiz-enc (exit 10, a0 10, 11 lines, cycles=4642162 instret=4642162)
+make: *** [../sim/task.mk:265: check-rv32emu] Error 1
+make: Leaving directory '/home/user/ca2026-mycpu/1-single-cycle'

@@ -1,0 +1,19 @@
+[info] welcome to sbt 1.13.1 (Ubuntu Java 17.0.21.1)
+[info] loading settings for project ca2026-mycpu-build from plugins.sbt...
+[info] loading project definition from /home/user/ca2026-mycpu/project
+[info] loading settings for project root from build.sbt...
+[info] set current project to ca2026-mycpu (in build file:/home/user/ca2026-mycpu/)
+[info] DecodeMapSpec:
+[info] DataBus
+[info] - should route a request to the one device whose window holds the address
+[info] - should answer an unmapped address at once with an error, and show the request to no device
+[info] - should pass on a device that makes the core wait, and a device's own error
+[info] The T1 system
+[info] - should reach the RAM, the UART and SimCtrl by address, as the golden model does
+[info] - should halt with BadAddress on a load or store between the regions, changing nothing
+[info] Run completed in 19 seconds, 913 milliseconds.
+[info] Total number of tests run: 5
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 5, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] Total time: 21 s, completed Dec 21, 2026, 2:41:36 PM
