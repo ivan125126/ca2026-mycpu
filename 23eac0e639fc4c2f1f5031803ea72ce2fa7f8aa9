@@ -1,0 +1,34 @@
+{
+ "schema": 2,
+ "student": "P76154642",
+ "email": "ivan125126@users.noreply.github.com",
+ "head": "23eac0e639fc4c2f1f5031803ea72ce2fa7f8aa9",
+ "base": "ffe4baa70fd916165993a27f878973ff4ff5e97e",
+ "upstream": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "files": [
+  "2-rv32im/src/main/scala/mycpu/rv32im/Decode.scala",
+  "2-rv32im/src/main/scala/mycpu/rv32im/Divider.scala",
+  "2-rv32im/src/main/scala/mycpu/rv32im/Execute.scala",
+  "2-rv32im/src/main/scala/mycpu/rv32im/Multiplier.scala"
+ ],
+ "change_sha256": "989ed5d583260d60bef122c4290586af7bf006ac1706337e507236639e766b10",
+ "questions": [
+  {
+   "file": "2-rv32im/src/main/scala/mycpu/rv32im/Multiplier.scala",
+   "line": 42,
+   "exercise": "2.2",
+   "quote": "  val ext_b = Mux(io.op === MulOp.Mulhu || io.op === MulOp.Mulhsu, Cat(0.U(1.W), io.b), Cat(io.b(31), io.b))",
+   "prompt": "What does this line decide, and in which clock cycle does its value matter? Name a signal that reads it.",
+   "answer": "在做有號乘法的時候特別重要，乘法器會讀延伸過後的a和b去做相乘，來得到有號或無號的結果。io.result會讀product，product會讀他"
+  },
+  {
+   "file": "2-rv32im/src/main/scala/mycpu/rv32im/Divider.scala",
+   "line": 221,
+   "exercise": "2.5",
+   "quote": "      is(DivState.Idle) {",
+   "prompt": "Give one input for which this line matters and the value it produces then. Which test or program of the task fails if the line is wrong, and how?",
+   "answer": "DivState.Idle是這一行的input，是狀態機的一部分，如果他壞了就沒辦法開始除法"
+  }
+ ],
+ "answered_at": "2026-12-24T22:04:37+0800"
+}
