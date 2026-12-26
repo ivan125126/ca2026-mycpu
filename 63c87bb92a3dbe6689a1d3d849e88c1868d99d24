@@ -1,0 +1,35 @@
+{
+ "schema": 2,
+ "student": "P76154642",
+ "email": "ivan125126@users.noreply.github.com",
+ "head": "63c87bb92a3dbe6689a1d3d849e88c1868d99d24",
+ "base": "23eac0e639fc4c2f1f5031803ea72ce2fa7f8aa9",
+ "upstream": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "files": [
+  "2-rv32im/src/main/scala/mycpu/rv32im/Execute.scala",
+  "software/programs/quiz-arith/routines.S",
+  "software/programs/quiz-enc/routines.S",
+  "software/programs/quiz-nn/routines.S",
+  "software/programs/quiz-sine/routines.S"
+ ],
+ "change_sha256": "6d04c5f892e05abbffa5857717b7f2208f7f3b413744628fec6c74ec642f3fd6",
+ "questions": [
+  {
+   "file": "software/programs/quiz-sine/routines.S",
+   "line": 33,
+   "exercise": null,
+   "quote": "    andi   a0, a0, 2047",
+   "prompt": "Which registers does this instruction read and write here, and which rule of the calling convention must the routine keep around it?",
+   "answer": "這個指令會讀取a0，用andi和mask保留後12 bit然後存回a0"
+  },
+  {
+   "file": "software/programs/quiz-enc/routines.S",
+   "line": 77,
+   "exercise": null,
+   "quote": "    andi      t0, a1, 0x7FE",
+   "prompt": "What is this instruction for in your routine, and what would one call cost (more or fewer cycles, and why) without it?",
+   "answer": "這個指令是利用and和一個0x7FE當mask，取得a1的[10:1]，然後存到t1，沒有他的話就沒辦法正確encode j-type指令"
+  }
+ ],
+ "answered_at": "2026-12-26T13:46:07+0800"
+}
